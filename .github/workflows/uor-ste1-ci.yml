@@ -18,15 +18,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Level 1 — Verify Lexicon Invariants
+      - name: Level 1 — Verify Lexicon Invariants & uor-addr Lockfile (TOML & JSON)
         run: |
-          python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/uor.mcp.task.toml
+          python3 scripts/uor-lexicon-lint.py --check-lock glossary/lexicon.lock.json glossary/uor.ste1.core.toml glossary/uor.mcp.task.toml
+          python3 scripts/uor-lexicon-lint.py --check-lock glossary/lexicon.lock.json glossary/uor.ste1.core.json glossary/uor.mcp.task.json
 
       - name: Level 2 — Verify Normalized Markdown Fixture
         run: |
           python3 scripts/uor-ste1-lint.py \
-            -g glossary/uor.ste1.core.toml \
-            -g glossary/uor.mcp.task.toml \
+            -g glossary/uor.ste1.core.json \
+            -g glossary/uor.mcp.task.json \
             tests/fixtures/normalized_spec.md
 
       - name: Level 2 — Verify LexLean Specification Modules

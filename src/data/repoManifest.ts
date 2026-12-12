@@ -3,7 +3,10 @@ import skillRaw from '../../SKILL.md?raw';
 import licenseRaw from '../../LICENSE?raw';
 import ciWorkflowRaw from '../../.github/workflows/uor-ste1-ci.yml?raw';
 import coreTomlRaw from '../../glossary/uor.ste1.core.toml?raw';
+import coreJsonRaw from '../../glossary/uor.ste1.core.json?raw';
 import taskTomlRaw from '../../glossary/uor.mcp.task.toml?raw';
+import taskJsonRaw from '../../glossary/uor.mcp.task.json?raw';
+import lexiconLockRaw from '../../glossary/lexicon.lock.json?raw';
 import lexLintPyRaw from '../../scripts/uor-lexicon-lint.py?raw';
 import steLintPyRaw from '../../scripts/uor-ste1-lint.py?raw';
 import registryTexRaw from '../../src/UorSte1/Registry.lex.tex?raw';
@@ -16,7 +19,7 @@ export interface RepoFileEntry {
   path: string;
   folder: string;
   name: string;
-  language: 'markdown' | 'toml' | 'python' | 'latex' | 'yaml' | 'text';
+  language: 'markdown' | 'toml' | 'json' | 'python' | 'latex' | 'yaml' | 'text';
   summary: string;
   content: string;
 }
@@ -82,12 +85,36 @@ export const REPO_FILES: RepoFileEntry[] = [
     content: coreTomlRaw,
   },
   {
+    path: 'glossary/uor.ste1.core.json',
+    folder: 'glossary',
+    name: 'uor.ste1.core.json',
+    language: 'json',
+    summary: 'Content-addressed canonical JSON build of uor.ste1.core with uor-addr digest',
+    content: coreJsonRaw,
+  },
+  {
     path: 'glossary/uor.mcp.task.toml',
     folder: 'glossary',
     name: 'uor.mcp.task.toml',
     language: 'toml',
     summary: 'Domain glossary extension for MCP task state-machine contracts',
     content: taskTomlRaw,
+  },
+  {
+    path: 'glossary/uor.mcp.task.json',
+    folder: 'glossary',
+    name: 'uor.mcp.task.json',
+    language: 'json',
+    summary: 'Content-addressed canonical JSON build of uor.mcp.task with uor-addr digest',
+    content: taskJsonRaw,
+  },
+  {
+    path: 'glossary/lexicon.lock.json',
+    folder: 'glossary',
+    name: 'lexicon.lock.json',
+    language: 'json',
+    summary: 'Pinned uor-addr lockfile for shipped core and domain glossaries',
+    content: lexiconLockRaw,
   },
   {
     path: 'scripts/uor-lexicon-lint.py',

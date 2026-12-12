@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, AlertCircle, Plus, RotateCcw, Search } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Plus, RotateCcw, Search, Copy, Check } from 'lucide-react';
 import type { ApprovedEntry, GlossaryDocument } from '../lib/tomlParser';
 import { ALLOWED_POS, verifyLexicons } from '../lib/lexiconLinter';
 
@@ -20,6 +20,7 @@ export function LexiconView({
 }: LexiconViewProps) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<FilterMode>('all');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const [newLemma, setNewLemma] = useState('');
   const [newPos, setNewPos] = useState('NOUN');
@@ -139,6 +140,16 @@ export function LexiconView({
     setNewDef('');
   };
 
+  const handleCopyAddress = async (key: string, address: string) => {
+    try {
+      await navigator.clipboard.writeText(address);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="border border-slate-200 bg-white rounded-xl p-6">
@@ -197,6 +208,75 @@ export function LexiconView({
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{inv.detail}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/40 divide-y divide-slate-200">
+          <div className="px-4 py-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-slate-900">
+                Lexicon Set uor-addr (JCS RFC 8785 + Unicode NFC + SHA-256)
+              </div>
+              <div className="mt-1 font-mono text-xs text-slate-800 break-all tabular-nums">
+                {verification.lexiconSetAddress}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleCopyAddress('set', verification.lexiconSetAddress)}
+              className="inline-flex items-center gap-1.5 self-start sm:self-center rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
+            >
+              {copiedKey === 'set' ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Copy Set Address</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="divide-y divide-slate-100 bg-white rounded-b-lg">
+            {verification.lexiconRecords.map((rec) => {
+              const rowKey = `${rec.id}@${rec.version}`;
+              return (
+                <div
+                  key={rowKey}
+                  className="px-4 py-2.5 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3 min-w-0">
+                    <span className="font-mono text-xs font-medium text-slate-900 whitespace-nowrap">
+                      {rowKey}
+                    </span>
+                    <span className="font-mono text-xs text-slate-600 break-all tabular-nums">
+                      {rec.contentAddress}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyAddress(rowKey, rec.contentAddress)}
+                    aria-label={`Copy uor-addr for ${rowKey}`}
+                    className="inline-flex items-center gap-1 self-start sm:self-center text-xs font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap shrink-0"
+                  >
+                    {copiedKey === rowKey ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                        <span className="text-emerald-700">Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {verification.violations.length > 0 && (

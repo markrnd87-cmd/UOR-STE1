@@ -47,10 +47,10 @@ By defining **`uor.ste1.core` as an open-source, Apache-2.0 lexicon**, `uor-ste1
                          ▼
 ┌──────────────────────────────────────────────────────────┐
 │ STAGE 2: Dual-Stage Deterministic Linter Gate            │
-│  • Level 1 (uor-lexicon-lint.py): Verifies TOML glossary │
-│    invariants (zero POS collisions, closed redirects)    │
+│  • Level 1 (uor-lexicon-lint.py): Verifies TOML/JSON     │
+│    invariants + pins uor-addr SHA-256 lockfile digests   │
 │  • Level 2 (uor-ste1-lint.py): Validates structural STE  │
-│    rules, closed-lexicon tokens, and contextual POS      │
+│    rules, closed-lexicon tokens, POS, & reports uor-addr │
 └──────────────────────────────────────────────────────────┘
                          │
                          ▼
@@ -107,7 +107,7 @@ Following `asd-ste100-skill`, an author or agent must never silently drop techni
 ## Dual-Level Deterministic Verification
 
 ### Level 1: Lexicon Invariant Verifier (`scripts/uor-lexicon-lint.py`)
-Runs against `glossary/*.toml` before any prose is checked, proving five structural invariants with zero NLP/ML dependencies:
+Runs against `glossary/*.toml` or canonical `glossary/*.json` before any prose is checked, proving five structural invariants with zero NLP/ML dependencies:
 
 | Rule ID | Invariant Guaranteed |
 | :--- | :--- |
@@ -116,6 +116,16 @@ Runs against `glossary/*.toml` before any prose is checked, proving five structu
 | `uor-lex/status-disjointness` | Approved surface forms and unapproved surface forms have empty intersection. |
 | `uor-lex/closed-redirects` | Every replacement target in `[[unapproved]]` resolves to an existing approved lemma. |
 | `uor-lex/nominalization` | Approved nouns cannot end in `-tion`, `-ment`, `-ance`, or `-ence` (unless explicitly exempted). |
+
+### Content-Addressed Lexicons (`uor-addr`)
+Every glossary file ships in both authoring TOML (`glossary/*.toml`) and canonical JSON (`glossary/*.json`), content-addressed using **RFC 8785 JSON Canonicalization Scheme (JCS) + Unicode NFC normalization + SHA-256**—matching [`UOR-Foundation/uor-addr`](https://github.com/UOR-Foundation/uor-addr) (`sha256:<64hex>`).
+
+- **Deterministic Equivalence**: Parsing either `.toml` or `.json` produces the exact same `sha256:<64hex>` address for a lexicon.
+- **Linter Provenance Reporting**: Both `uor-lexicon-lint.py` and `uor-ste1-lint.py` report the exact `content_address` of every glossary loaded plus an order-independent `lexicon_set_address` (`[lexicon-set: sha256:...]`), so two reviewers can tell immediately whether their lint results came from the identical lexicon version.
+- **Pinned Shipped Addresses (`glossary/lexicon.lock.json`)**:
+  - `uor.ste1.core@1.0.0`: `sha256:1531ec8d151ccc6bbb90da7af73427ac69dc1875285a61017dbd1c0b55a99423`
+  - `uor.mcp.task@1.0.0`: `sha256:c53580be30d2a0d19b5765c2d54a0b31ce06ec1ac888fe6ef9bb1ee79172b0bb`
+  - Combined `lexicon_set_address`: `sha256:7db739cab09bef167276bfb86209f8519d0ede391e38380c2a130ff33b634cda`
 
 ### Level 2: Prose & `.lex.tex` Linter (`scripts/uor-ste1-lint.py`)
 Validates both CommonMark Markdown (`.md`) and LexLean (`.lex.tex`) modules, automatically loading `\useglossary{...}` packages referenced in LaTeX preambles:
@@ -191,25 +201,44 @@ Close the goal by reflexivity.
 
 Both CLI tools use only Python's standard library (`tomllib`, `re`, `pathlib`, `argparse`).
 
-### 1. Verify Lexicon Invariants (Level 1)
+### 1. Verify Lexicon Invariants & Content Addresses (Level 1)
 
 ```bash
-python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/uor.mcp.task.toml
+# Verify invariants and check shipped JSON glossaries against the pinned lockfile:
+python3 scripts/uor-lexicon-lint.py \
+  --check-lock glossary/lexicon.lock.json \
+  glossary/uor.ste1.core.json \
+  glossary/uor.mcp.task.json
+
+# Regenerate canonical JSON glossaries and update lockfile after editing TOML:
+python3 scripts/uor-lexicon-lint.py \
+  --emit-json glossary \
+  --write-lock glossary/lexicon.lock.json \
+  glossary/uor.ste1.core.toml \
+  glossary/uor.mcp.task.toml
 ```
 
 ### 2. Lint Markdown Specifications (Level 2)
 
 ```bash
-# Expected to fail with deterministic diagnostics:
-python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.toml -g glossary/uor.mcp.task.toml tests/fixtures/wild_spec.md
+# Expected to fail with deterministic diagnostics and lexicon-set uor-addr:
+python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.json -g glossary/uor.mcp.task.json tests/fixtures/wild_spec.md
 
-# Expected to pass cleanly:
-python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.toml -g glossary/uor.mcp.task.toml tests/fixtures/normalized_spec.md
+# Expected to pass cleanly (also supports --format json for CI/tooling):
+python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.json -g glossary/uor.mcp.task.json tests/fixtures/normalized_spec.md
+```
+
+Sample output (both passing and failing runs report the exact `uor-addr` digests used):
+
+```text
+OK: 1 file(s) passed all UOR-STE1 structural, lexical, and POS checks. [lexicon-set: sha256:7db739cab09bef167276bfb86209f8519d0ede391e38380c2a130ff33b634cda]
+  - uor.ste1.core@1.0.0 (glossary/uor.ste1.core.json): sha256:1531ec8d151ccc6bbb90da7af73427ac69dc1875285a61017dbd1c0b55a99423
+  - uor.mcp.task@1.0.0 (glossary/uor.mcp.task.json): sha256:c53580be30d2a0d19b5765c2d54a0b31ce06ec1ac888fe6ef9bb1ee79172b0bb
 ```
 
 ### 3. Lint LexLean Modules (`.lex.tex`)
 
-`uor-ste1-lint.py` automatically resolves `\useglossary{...}` declarations inside `--glossary-dir` (defaulting to `glossary/`):
+`uor-ste1-lint.py` automatically resolves `\useglossary{...}` declarations inside `--glossary-dir` (defaulting to `glossary/`, supporting `.toml` and `.json`):
 
 ```bash
 python3 scripts/uor-ste1-lint.py \
@@ -262,12 +291,15 @@ python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/uor.my.
 ```text
 uor-ste1/
 ├── .github/workflows/
-│   └── uor-ste1-ci.yml        # GitHub Actions CI for Level 1 & Level 2 checks
+│   └── uor-ste1-ci.yml        # GitHub Actions CI for Level 1, uor-addr lock, & Level 2 checks
 ├── glossary/
+│   ├── lexicon.lock.json      # Pinned uor-addr SHA-256 lockfile for shipped glossaries
 │   ├── uor.ste1.core.toml     # Core UOR-STE1 dictionary, redirects, and limits
-│   └── uor.mcp.task.toml      # Sample MCP task state-machine domain glossary
+│   ├── uor.ste1.core.json     # Canonical JSON build of uor.ste1.core (uor-addr)
+│   ├── uor.mcp.task.toml      # Sample MCP task state-machine domain glossary
+│   └── uor.mcp.task.json      # Canonical JSON build of uor.mcp.task (uor-addr)
 ├── scripts/
-│   ├── uor-lexicon-lint.py    # Level 1 formal lexicon invariant verifier
+│   ├── uor-lexicon-lint.py    # Level 1 formal lexicon verifier & uor-addr generator
 │   └── uor-ste1-lint.py       # Level 2 structural, closed-lexicon, and POS linter
 ├── src/UorSte1/
 │   ├── Registry.lex.tex       # Self-hosting LexLean spec of lexicon invariants
@@ -287,8 +319,8 @@ uor-ste1/
 ## GitHub Actions CI
 
 Every push and pull request to `main` runs `.github/workflows/uor-ste1-ci.yml`, verifying:
-1. All TOML glossaries satisfy Level 1 invariants (`uor-lexicon-lint.py`).
-2. Normalized Markdown fixtures pass Level 2 checks (`uor-ste1-lint.py`).
+1. All TOML and canonical JSON glossaries satisfy Level 1 invariants and match `glossary/lexicon.lock.json` (`uor-lexicon-lint.py --check-lock`).
+2. Normalized Markdown fixtures pass Level 2 checks (`uor-ste1-lint.py`) with reported `uor-addr` digests.
 3. All `.lex.tex` modules—including self-hosting `Registry.lex.tex` and `Specification.lex.tex`—pass Level 2 checks.
 
 ---
@@ -296,6 +328,7 @@ Every push and pull request to `main` runs `.github/workflows/uor-ste1-ci.yml`, 
 ## Related Projects
 
 - [`UOR-Foundation/lexlean`](https://github.com/UOR-Foundation/lexlean) — Controlled Natural Language compiler emitting canonical prose and kernel-checked Lean 4.
+- [`UOR-Foundation/uor-addr`](https://github.com/UOR-Foundation/uor-addr) — Canonical JCS + SHA-256 content addressing for UOR JSON artifacts.
 - [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill) — Agent skill and structural linter for ASD-STE100 Simplified Technical English.
 
 ---

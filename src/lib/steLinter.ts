@@ -1,4 +1,9 @@
 import type { ApprovedEntry, BannedPhrase, GlossaryDocument, UnapprovedEntry } from './tomlParser';
+import {
+  computeLexiconAddress,
+  computeLexiconSetAddress,
+  type LexiconAddressRecord,
+} from './uorAddr';
 
 const PASSIVE_RE =
   /\b(is|are|was|were|be|been|being)\s+(?:not\s+|already\s+|currently\s+)?([a-z]+ed|written|sent|read|proven|shown|done|made|taken|given|found|known|seen|set|run)\b/gi;
@@ -64,6 +69,8 @@ export interface LintSummary {
   wordCount: number;
   approvedTokenCount: number;
   activeGlossaries: string[];
+  lexiconSetAddress: string;
+  lexiconRecords: LexiconAddressRecord[];
 }
 
 export function extractReferencedGlossaries(text: string): string[] {
@@ -160,9 +167,11 @@ export function lintUorSte1Text(
   let maxNounCluster = 3;
 
   const activeGlossaries: string[] = [];
+  const lexiconRecords: LexiconAddressRecord[] = [];
 
   for (const g of glossaries) {
     activeGlossaries.push(`${g.lexicon.id}@${g.lexicon.version}`);
+    lexiconRecords.push(computeLexiconAddress(g));
     proceduralMax = g.limits.procedural_max_words || proceduralMax;
     declarativeMax = g.limits.declarative_max_words || declarativeMax;
     maxNounCluster = g.limits.max_noun_cluster || maxNounCluster;
@@ -343,6 +352,8 @@ export function lintUorSte1Text(
     }
   }
 
+  const lexiconSetAddress = computeLexiconSetAddress(lexiconRecords);
+
   return {
     passed: diagnostics.length === 0,
     diagnostics,
@@ -351,5 +362,7 @@ export function lintUorSte1Text(
     wordCount,
     approvedTokenCount,
     activeGlossaries,
+    lexiconSetAddress,
+    lexiconRecords,
   };
 }

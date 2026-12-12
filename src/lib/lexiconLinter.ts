@@ -1,4 +1,9 @@
 import type { ApprovedEntry, GlossaryDocument } from './tomlParser';
+import {
+  computeLexiconAddress,
+  computeLexiconSetAddress,
+  type LexiconAddressRecord,
+} from './uorAddr';
 
 export const ALLOWED_POS = new Set<string>([
   'DETERMINER',
@@ -40,9 +45,14 @@ export interface LexiconVerificationResult {
   unapprovedCount: number;
   violations: LexiconViolation[];
   invariants: InvariantCheckStatus[];
+  lexiconSetAddress: string;
+  lexiconRecords: LexiconAddressRecord[];
 }
 
 export function verifyLexicons(docs: GlossaryDocument[]): LexiconVerificationResult {
+  const lexiconRecords = docs.map((d) => computeLexiconAddress(d));
+  const lexiconSetAddress = computeLexiconSetAddress(lexiconRecords);
+
   const violations: LexiconViolation[] = [];
   const approvedLemmas = new Map<string, ApprovedEntry>();
   const formToEntry = new Map<string, ApprovedEntry>();
@@ -244,5 +254,7 @@ export function verifyLexicons(docs: GlossaryDocument[]): LexiconVerificationRes
     unapprovedCount,
     violations,
     invariants,
+    lexiconSetAddress,
+    lexiconRecords,
   };
 }

@@ -36,14 +36,14 @@ Use this skill whenever authoring or normalizing agent tool contracts, MCP serve
 
 ## Iterative Verification Loop
 
-1. Verify glossary invariants first:
+1. Verify glossary invariants and `uor-addr` content addresses first:
    ```bash
-   python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/<domain>.toml
+   python3 scripts/uor-lexicon-lint.py --check-lock glossary/lexicon.lock.json glossary/uor.ste1.core.json glossary/<domain>.json
    ```
 2. Rewrite the specification using atomic UOR-STE1 sentences.
-3. Run the Level 2 linter on the Markdown or `.lex.tex` file:
+3. Run the Level 2 linter on the Markdown or `.lex.tex` file (it prints `[lexicon-set: sha256:...]` and per-glossary addresses):
    ```bash
-   python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.toml -g glossary/<domain>.toml <file>
+   python3 scripts/uor-ste1-lint.py -g glossary/uor.ste1.core.json -g glossary/<domain>.json <file>
    ```
-4. Fix every reported diagnostic (`unapproved-word`, `pos-violation`, `passive-voice`, `sentence-length`, `unknown-word`) until the linter exits with status `0`.
+4. Fix every reported diagnostic (`unapproved-word`, `pos-violation`, `passive-voice`, `sentence-length`, `unknown-word`) until the linter exits with status `0`, and record the reported `lexicon-set` `uor-addr` alongside the artifact.
 5. When compiling formal modules, wrap the verified sentences in `\begin{lexlean} ... \end{lexlean}` with `\useglossary{uor.ste1.core@1.0.0}` and run `lexlean verify`.

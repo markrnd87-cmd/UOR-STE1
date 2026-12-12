@@ -48,7 +48,7 @@ export function RepositoryView({ files, onDownloadZip, onOpenPushGuide }: Reposi
     URL.revokeObjectURL(url);
   };
 
-  const quickCli = `python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/uor.mcp.task.toml
+  const quickCli = `python3 scripts/uor-lexicon-lint.py --check-lock glossary/lexicon.lock.json glossary/uor.ste1.core.json glossary/uor.mcp.task.json
 python3 scripts/uor-ste1-lint.py tests/fixtures/settle_step.lex.tex src/UorSte1/Registry.lex.tex`;
 
   const handleCopyCli = async () => {
@@ -69,7 +69,7 @@ python3 scripts/uor-ste1-lint.py tests/fixtures/settle_step.lex.tex src/UorSte1/
             uor-ste1 GitHub Repository
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Complete standalone repository with Level 1/2 Python linters, TOML glossaries, self-hosting LexLean specs, and GitHub Actions CI.
+            Complete standalone repository with Level 1/2 Python linters, content-addressed TOML/JSON glossaries (uor-addr), self-hosting LexLean specs, and GitHub Actions CI.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span className="font-mono tabular-nums">{files.length} files</span>

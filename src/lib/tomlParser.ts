@@ -52,6 +52,7 @@ export interface BannedPhrase {
 export interface GlossaryDocument {
   lexicon: LexiconMeta;
   limits: LexiconLimits;
+  hasExplicitLimits?: boolean;
   approved: ApprovedEntry[];
   unapproved: UnapprovedEntry[];
   banned_phrases: BannedPhrase[];
@@ -158,6 +159,7 @@ export function parseGlossaryToml(tomlText: string, sourceName = 'glossary.toml'
       declarative_max_words: 25,
       max_noun_cluster: 3,
     },
+    hasExplicitLimits: false,
     approved: [],
     unapproved: [],
     banned_phrases: [],
@@ -211,8 +213,10 @@ export function parseGlossaryToml(tomlText: string, sourceName = 'glossary.toml'
     if (raw.startsWith('[') && raw.endsWith(']')) {
       const name = raw.slice(1, -1).trim();
       if (name === 'lexicon') section = 'lexicon';
-      else if (name === 'limits') section = 'limits';
-      else section = 'none';
+      else if (name === 'limits') {
+        section = 'limits';
+        doc.hasExplicitLimits = true;
+      } else section = 'none';
       continue;
     }
 
@@ -268,4 +272,45 @@ export function parseGlossaryToml(tomlText: string, sourceName = 'glossary.toml'
   }
 
   return doc;
+}
+
+export function parseGlossaryJson(jsonText: string, sourceName = 'glossary.json'): GlossaryDocument {
+  const raw = JSON.parse(jsonText) as Partial<GlossaryDocument>;
+  return {
+    lexicon: {
+      id: raw.lexicon?.id ?? sourceName,
+      version: raw.lexicon?.version ?? '1.0.0',
+      description: raw.lexicon?.description ?? '',
+      ...(raw.lexicon?.extends ? { extends: raw.lexicon.extends } : {}),
+    },
+    limits: {
+      procedural_max_words: raw.limits?.procedural_max_words ?? 20,
+      declarative_max_words: raw.limits?.declarative_max_words ?? 25,
+      max_noun_cluster: raw.limits?.max_noun_cluster ?? 3,
+    },
+    hasExplicitLimits: Boolean(raw.limits),
+    approved: (raw.approved ?? []).map((a) => ({
+      lemma: a.lemma ?? '',
+      pos: a.pos ?? 'NOUN',
+      forms: a.forms ?? [],
+      ir_role: a.ir_role ?? '',
+      definition: a.definition ?? '',
+      source: sourceName,
+    })),
+    unapproved: (raw.unapproved ?? []).map((u) => ({
+      word: u.word ?? '',
+      forms: u.forms ?? [],
+      reason: u.reason ?? '',
+      replacements: u.replacements ?? [],
+      source: sourceName,
+    })),
+    banned_phrases: raw.banned_phrases ?? [],
+  };
+}
+
+export function parseGlossary(text: string, sourceName = 'glossary.toml'): GlossaryDocument {
+  if (sourceName.endsWith('.json') || text.trimStart().startsWith('{')) {
+    return parseGlossaryJson(text, sourceName);
+  }
+  return parseGlossaryToml(text, sourceName);
 }

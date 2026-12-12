@@ -1,5 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Copy, Check, RotateCcw } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Copy,
+  Check,
+  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+} from 'lucide-react';
 import type { GlossaryDocument } from '../lib/tomlParser';
 import { lintUorSte1Text } from '../lib/steLinter';
 import { compileSte1Preview } from '../lib/lexLeanCompiler';
@@ -17,6 +25,8 @@ export function WorkbenchView({ glossaries }: WorkbenchViewProps) {
   const [strictUnknown, setStrictUnknown] = useState<boolean>(true);
   const [outputTab, setOutputTab] = useState<OutputTab>('diagnostics');
   const [copiedOutput, setCopiedOutput] = useState<boolean>(false);
+  const [copiedAddr, setCopiedAddr] = useState<boolean>(false);
+  const [showLexiconDetails, setShowLexiconDetails] = useState<boolean>(false);
 
   const lintResult = useMemo(
     () => lintUorSte1Text(sourceText, glossaries, { strictUnknown }),
@@ -24,8 +34,13 @@ export function WorkbenchView({ glossaries }: WorkbenchViewProps) {
   );
 
   const compiled = useMemo(
-    () => compileSte1Preview(sourceText, lintResult.activeGlossaries),
-    [sourceText, lintResult.activeGlossaries]
+    () =>
+      compileSte1Preview(
+        sourceText,
+        lintResult.activeGlossaries,
+        lintResult.lexiconSetAddress
+      ),
+    [sourceText, lintResult.activeGlossaries, lintResult.lexiconSetAddress]
   );
 
   const handleSelectPreset = (id: string) => {
@@ -50,6 +65,16 @@ export function WorkbenchView({ glossaries }: WorkbenchViewProps) {
       await navigator.clipboard.writeText(activeArtifactText);
       setCopiedOutput(true);
       setTimeout(() => setCopiedOutput(false), 1800);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  };
+
+  const handleCopyLexiconAddr = async () => {
+    try {
+      await navigator.clipboard.writeText(lintResult.lexiconSetAddress);
+      setCopiedAddr(true);
+      setTimeout(() => setCopiedAddr(false), 1800);
     } catch {
       // Clipboard fallback ignored
     }
@@ -103,6 +128,71 @@ export function WorkbenchView({ glossaries }: WorkbenchViewProps) {
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear</span>
           </button>
+        </div>
+
+        <div className="border-t border-slate-100 pt-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2.5 min-w-0">
+              <span className="text-xs font-semibold text-slate-700 whitespace-nowrap">
+                Lexicon uor-addr
+              </span>
+              <span className="font-mono text-xs text-slate-800 break-all tabular-nums">
+                {lintResult.lexiconSetAddress}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowLexiconDetails((prev) => !prev)}
+                aria-expanded={showLexiconDetails}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 whitespace-nowrap"
+              >
+                <span className="tabular-nums">
+                  {lintResult.lexiconRecords.length} glossaries
+                </span>
+                {showLexiconDetails ? (
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyLexiconAddr}
+                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+              >
+                {copiedAddr ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copy Address</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {showLexiconDetails && (
+            <div className="mt-2.5 rounded-lg border border-slate-200 bg-slate-50/50 divide-y divide-slate-200">
+              {lintResult.lexiconRecords.map((rec) => (
+                <div
+                  key={`${rec.id}@${rec.version}`}
+                  className="px-3 py-2 flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between text-xs"
+                >
+                  <span className="font-mono font-medium text-slate-800 whitespace-nowrap">
+                    {rec.id}@{rec.version}
+                  </span>
+                  <span className="font-mono text-slate-600 break-all tabular-nums">
+                    {rec.contentAddress}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -249,6 +339,9 @@ export function WorkbenchView({ glossaries }: WorkbenchViewProps) {
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-emerald-900">
                     Every sentence respects active voice, simple present tense, atomic word limits, and verified tokens from {lintResult.activeGlossaries.join(', ')}.
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] text-emerald-800 break-all tabular-nums">
+                    Lexicon uor-addr: {lintResult.lexiconSetAddress}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button

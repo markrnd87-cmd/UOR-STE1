@@ -1,0 +1,19 @@
+{
+  "schema": "uor.ste1.lexicon.lock/1",
+  "algorithm": "uor-addr/jcs-rfc8785-nfc-sha256",
+  "lexicon_set_address": "sha256:7db739cab09bef167276bfb86209f8519d0ede391e38380c2a130ff33b634cda",
+  "lexicons": [
+    {
+      "id": "uor.mcp.task",
+      "version": "1.0.0",
+      "source": "glossary/uor.mcp.task.toml",
+      "content_address": "sha256:c53580be30d2a0d19b5765c2d54a0b31ce06ec1ac888fe6ef9bb1ee79172b0bb"
+    },
+    {
+      "id": "uor.ste1.core",
+      "version": "1.0.0",
+      "source": "glossary/uor.ste1.core.toml",
+      "content_address": "sha256:1531ec8d151ccc6bbb90da7af73427ac69dc1875285a61017dbd1c0b55a99423"
+    }
+  ]
+}

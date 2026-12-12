@@ -23,7 +23,11 @@ function fnv1aHex(input: string): string {
   return `${part1}${part2}`;
 }
 
-export function compileSte1Preview(text: string, activeGlossaries: string[]): CompiledPreview {
+export function compileSte1Preview(
+  text: string,
+  activeGlossaries: string[],
+  lexiconSetAddress?: string
+): CompiledPreview {
   const isTex = text.includes('\\begin{lexlean}') || text.includes('\\useglossary');
   const refs = extractReferencedGlossaries(text);
   const glossaries = refs.length > 0 ? refs : activeGlossaries.map((g) => g.split('@')[0]);
@@ -69,6 +73,7 @@ export function compileSte1Preview(text: string, activeGlossaries: string[]): Co
 
   const agentContract = [
     `### Canonical UOR-STE1 Tool Contract (IR Digest: \`ir:${digest}\`)`,
+    ...(lexiconSetAddress ? [`> Lexicon uor-addr: \`${lexiconSetAddress}\``] : []),
     '',
     ...(steps.length > 0
       ? steps.map((s, idx) => `${idx + 1}. ${s.cleaned.replace(/`([^`]+)`/g, '`$1`')}`)
@@ -85,6 +90,7 @@ export function compileSte1Preview(text: string, activeGlossaries: string[]): Co
   const leanSkeleton = [
     '-- Lowered Lean 4 Kernel Representation (0 axioms)',
     `-- Source IR Digest: ir:${digest}`,
+    ...(lexiconSetAddress ? [`-- Lexicon uor-addr: ${lexiconSetAddress}`] : []),
     '',
     'inductive GateResult (α : Type) where',
     '  | accept (val : α)',
