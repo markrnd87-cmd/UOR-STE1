@@ -1,0 +1,68 @@
+[lexicon]
+id = "uor.mcp.task"
+version = "1.0.0"
+extends = ["uor.ste1.core@1.0.0"]
+description = "Technical Names and Verbs for MCP Task State Machines"
+
+[[approved]]
+lemma = "task-status"
+pos = "NOUN"
+forms = ["task-status", "task-statuses"]
+ir_role = "FIELD_PROJECTION"
+definition = "The lifecycle status field of a task."
+
+[[approved]]
+lemma = "active-status"
+pos = "NOUN"
+forms = ["active-status"]
+ir_role = "CONSTRUCTOR_CONSTANT"
+definition = "The active constructor of TaskStatus."
+
+[[approved]]
+lemma = "settled-status"
+pos = "NOUN"
+forms = ["settled-status"]
+ir_role = "CONSTRUCTOR_CONSTANT"
+definition = "The settled constructor of TaskStatus."
+
+[[approved]]
+lemma = "cancelled-status"
+pos = "NOUN"
+forms = ["cancelled-status"]
+ir_role = "CONSTRUCTOR_CONSTANT"
+definition = "The cancelled constructor of TaskStatus."
+
+[[approved]]
+lemma = "settle-request"
+pos = "NOUN"
+forms = ["settle-request", "settle-requests"]
+ir_role = "MESSAGE_TYPE"
+definition = "A request message asking the server to settle a task."
+
+[[approved]]
+lemma = "settle-step"
+pos = "NOUN"
+forms = ["settle-step"]
+ir_role = "FUNCTION_IDENTIFIER"
+definition = "The pure state transition function for settling a task."
+
+[[approved]]
+lemma = "accept-result"
+pos = "NOUN"
+forms = ["accept-result"]
+ir_role = "CONSTRUCTOR_CONSTANT"
+definition = "The successful constructor of SettleResult."
+
+[[approved]]
+lemma = "reject-result"
+pos = "NOUN"
+forms = ["reject-result"]
+ir_role = "CONSTRUCTOR_CONSTANT"
+definition = "The failure constructor of SettleResult."
+
+[[approved]]
+lemma = "status-error"
+pos = "NOUN"
+forms = ["status-error"]
+ir_role = "ERROR_CONSTANT"
+definition = "An error returned when task-status is not active-status."

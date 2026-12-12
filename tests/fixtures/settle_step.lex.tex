@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{lexlean}
+\useglossary{uor.ste1.core@1.0.0}
+\useglossary{uor.mcp.task@1.0.0}
+\noaxioms
+
+\begin{document}
+\begin{lexlean}
+
+\begin{definition}[settle\_step]
+For every task $t$ and every output $v$:
+If the task-status of $t$ is active-status, then settle-step of $t$ and $v$ returns accept-result with settled-status and $v$.
+If the task-status of $t$ is not active-status, then settle-step of $t$ and $v$ returns reject-result with status-error.
+\end{definition}
+
+\begin{theorem}[settle\_requires\_active]
+For every task $t$ and every output $v$:
+If settle-step of $t$ and $v$ returns accept-result, then the task-status of $t$ is active-status.
+\end{theorem}
+\begin{proof}
+Check each case of the task-status of $t$.
+Close the goal by reflexivity.
+\end{proof}
+
+\end{lexlean}
+\end{document}

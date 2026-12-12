@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{lexlean}
+\useglossary{uor.ste1.core@1.0.0}
+\noaxioms
+
+\begin{document}
+\begin{lexlean}
+
+\begin{definition}[atomic\_sentence]
+For every sentence $s$ in a module $M$:
+$s$ contains one step or one condition in active voice and simple present tense.
+\end{definition}
+
+\begin{theorem}[sentence\_limit]
+For every sentence $s$ in a module $M$:
+If $s$ is not a definition or a theorem, then $s$ never exceeds twenty words.
+\end{theorem}
+\begin{proof}
+Check each token in $s$.
+Close the goal by reflexivity.
+\end{proof}
+
+\begin{theorem}[closed\_lexicon\_gate]
+For every module $M$ and every token $t$ in $M$:
+The kernel requires that $t$ equals an approved form in the active glossary.
+\end{theorem}
+\begin{proof}
+Check each token $t$ in $M$.
+Close the goal by reflexivity.
+\end{proof}
+
+\end{lexlean}
+\end{document}

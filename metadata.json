@@ -1,0 +1,6 @@
+{
+  "name": "UOR-STE1 Repository & Compiler Workbench",
+  "description": "Open-source Controlled Natural Language specification, deterministic dual-level linter, and LexLean repository builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

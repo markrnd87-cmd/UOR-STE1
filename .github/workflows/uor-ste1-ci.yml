@@ -1,0 +1,37 @@
+name: UOR-STE1 Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-lexicon-and-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Level 1 — Verify Lexicon Invariants
+        run: |
+          python3 scripts/uor-lexicon-lint.py glossary/uor.ste1.core.toml glossary/uor.mcp.task.toml
+
+      - name: Level 2 — Verify Normalized Markdown Fixture
+        run: |
+          python3 scripts/uor-ste1-lint.py \
+            -g glossary/uor.ste1.core.toml \
+            -g glossary/uor.mcp.task.toml \
+            tests/fixtures/normalized_spec.md
+
+      - name: Level 2 — Verify LexLean Specification Modules
+        run: |
+          python3 scripts/uor-ste1-lint.py \
+            tests/fixtures/settle_step.lex.tex \
+            src/UorSte1/Registry.lex.tex \
+            src/UorSte1/Specification.lex.tex

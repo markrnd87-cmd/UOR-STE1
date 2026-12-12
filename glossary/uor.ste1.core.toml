@@ -1,0 +1,987 @@
+[lexicon]
+id = "uor.ste1.core"
+version = "1.0.0"
+description = "UOR-STE1 Core Controlled Natural Language Lexicon for LexLean and AI Agents"
+
+[limits]
+procedural_max_words = 20
+declarative_max_words = 25
+max_noun_cluster = 3
+
+# ============================================================================
+# 1. FUNCTION WORDS & LOGICAL CONNECTORS (CLOSED GRAMMAR KERNEL)
+# ============================================================================
+
+[[approved]]
+lemma = "the"
+pos = "DETERMINER"
+forms = ["the"]
+ir_role = "DEFINITE_BINDER"
+definition = "Refers to a specific or previously introduced entity."
+
+[[approved]]
+lemma = "a"
+pos = "DETERMINER"
+forms = ["a", "an"]
+ir_role = "INDEFINITE_BINDER"
+definition = "Introduces an arbitrary instance of a type."
+
+[[approved]]
+lemma = "every"
+pos = "DETERMINER"
+forms = ["every", "each"]
+ir_role = "UNIVERSAL_QUANTIFIER"
+definition = "Universal quantification over a type."
+
+[[approved]]
+lemma = "some"
+pos = "DETERMINER"
+forms = ["some"]
+ir_role = "EXISTENTIAL_QUANTIFIER"
+definition = "Existential quantification over a type."
+
+[[approved]]
+lemma = "no"
+pos = "DETERMINER"
+forms = ["no", "zero"]
+ir_role = "NEGATED_QUANTIFIER"
+definition = "Absence or zero count of a type."
+
+[[approved]]
+lemma = "this"
+pos = "DETERMINER"
+forms = ["this", "these", "that", "those"]
+ir_role = "DEMONSTRATIVE_BINDER"
+definition = "Refers to a local or pointed entity."
+
+[[approved]]
+lemma = "for"
+pos = "PREPOSITION"
+forms = ["for"]
+ir_role = "SCOPE_PREPOSITION"
+definition = "Introduces a quantified binding or target."
+
+[[approved]]
+lemma = "of"
+pos = "PREPOSITION"
+forms = ["of"]
+ir_role = "PROJECTION_PREPOSITION"
+definition = "Denotes field projection or functional application."
+
+[[approved]]
+lemma = "to"
+pos = "PREPOSITION"
+forms = ["to"]
+ir_role = "TARGET_PREPOSITION"
+definition = "Denotes target state, destination, or infinitive marker."
+
+[[approved]]
+lemma = "from"
+pos = "PREPOSITION"
+forms = ["from"]
+ir_role = "SOURCE_PREPOSITION"
+definition = "Denotes origin state or source actor."
+
+[[approved]]
+lemma = "in"
+pos = "PREPOSITION"
+forms = ["in", "into", "within"]
+ir_role = "MEMBERSHIP_PREPOSITION"
+definition = "Denotes containment or set membership."
+
+[[approved]]
+lemma = "with"
+pos = "PREPOSITION"
+forms = ["with", "without"]
+ir_role = "PARAMETER_PREPOSITION"
+definition = "Attaches a payload, parameter, or field value."
+
+[[approved]]
+lemma = "by"
+pos = "PREPOSITION"
+forms = ["by"]
+ir_role = "INSTRUMENT_PREPOSITION"
+definition = "Introduces a proof rule or method."
+
+[[approved]]
+lemma = "before"
+pos = "PREPOSITION"
+forms = ["before", "after"]
+ir_role = "TEMPORAL_PREPOSITION"
+definition = "Orders steps or states in a transition sequence."
+
+[[approved]]
+lemma = "at"
+pos = "PREPOSITION"
+forms = ["at"]
+ir_role = "BOUND_PREPOSITION"
+definition = "Denotes a boundary or position."
+
+[[approved]]
+lemma = "if"
+pos = "CONJUNCTION"
+forms = ["if"]
+ir_role = "ANTECEDENT_MARKER"
+definition = "Introduces a logical condition or branch antecedent."
+
+[[approved]]
+lemma = "then"
+pos = "CONJUNCTION"
+forms = ["then"]
+ir_role = "CONSEQUENT_MARKER"
+definition = "Introduces the consequent of an if condition."
+
+[[approved]]
+lemma = "else"
+pos = "CONJUNCTION"
+forms = ["else"]
+ir_role = "ALTERNATIVE_MARKER"
+definition = "Introduces the alternative branch when a condition is false."
+
+[[approved]]
+lemma = "when"
+pos = "CONJUNCTION"
+forms = ["when"]
+ir_role = "EVENT_TRIGGER_MARKER"
+definition = "Introduces a deterministic event or transition trigger."
+
+[[approved]]
+lemma = "iff"
+pos = "CONJUNCTION"
+forms = ["iff"]
+ir_role = "BICONDITIONAL_MARKER"
+definition = "Logical bi-implication (if and only if)."
+
+[[approved]]
+lemma = "and"
+pos = "CONJUNCTION"
+forms = ["and"]
+ir_role = "CONJUNCTION_OP"
+definition = "Logical conjunction or parameter pairing."
+
+[[approved]]
+lemma = "or"
+pos = "CONJUNCTION"
+forms = ["or"]
+ir_role = "DISJUNCTION_OP"
+definition = "Logical disjunction."
+
+[[approved]]
+lemma = "not"
+pos = "ADVERB"
+forms = ["not"]
+ir_role = "NEGATION_OP"
+definition = "Logical negation."
+
+[[approved]]
+lemma = "only"
+pos = "ADVERB"
+forms = ["only"]
+ir_role = "RESTRICTION_MODIFIER"
+definition = "Restricts scope to the named item."
+
+[[approved]]
+lemma = "never"
+pos = "ADVERB"
+forms = ["never"]
+ir_role = "UNIVERSAL_NEGATION"
+definition = "Negates an action or relation across all cases."
+
+[[approved]]
+lemma = "is"
+pos = "COPULA"
+forms = ["is", "are"]
+ir_role = "EQUALITY_OR_PREDICATION"
+definition = "Binds a subject to an adjective predicate or equality value."
+
+[[approved]]
+lemma = "as"
+pos = "CONJUNCTION"
+forms = ["as"]
+ir_role = "DEFINITION_CONNECTOR"
+definition = "Used in canonical definitions (is defined as)."
+
+# ============================================================================
+# 2. SPECIFICATION, PROOF & CONTRACT VERBS
+# ============================================================================
+
+[[approved]]
+lemma = "define"
+pos = "VERB_TRANSITIVE"
+forms = ["define", "defines", "defined"]
+ir_role = "DEF_DECLARATION"
+definition = "Bind an identifier to a typed expression."
+
+[[approved]]
+lemma = "declare"
+pos = "VERB_TRANSITIVE"
+forms = ["declare", "declares", "declared"]
+ir_role = "VAR_DECLARATION"
+definition = "Introduce a typed variable, signature, or hypothesis."
+
+[[approved]]
+lemma = "require"
+pos = "VERB_TRANSITIVE"
+forms = ["require", "requires", "required"]
+ir_role = "PRECONDITION"
+definition = "State a mandatory precondition on an input or state."
+
+[[approved]]
+lemma = "guarantee"
+pos = "VERB_TRANSITIVE"
+forms = ["guarantee", "guarantees", "guaranteed"]
+ir_role = "POSTCONDITION"
+definition = "State a verified postcondition or invariant."
+
+[[approved]]
+lemma = "verify"
+pos = "VERB_TRANSITIVE"
+forms = ["verify", "verifies", "verified"]
+ir_role = "KERNEL_PROOF_CHECK"
+definition = "Check a formal proof or theorem in the verification kernel."
+
+[[approved]]
+lemma = "check"
+pos = "VERB_TRANSITIVE"
+forms = ["check", "checks", "checked"]
+ir_role = "DECIDABLE_TEST"
+definition = "Evaluate a decidable boolean condition or case analysis."
+
+[[approved]]
+lemma = "prove"
+pos = "VERB_TRANSITIVE"
+forms = ["prove", "proves", "proved"]
+ir_role = "PROOF_CONSTRUCTION"
+definition = "Construct a formal proof term for a goal."
+
+[[approved]]
+lemma = "close"
+pos = "VERB_TRANSITIVE"
+forms = ["close", "closes", "closed"]
+ir_role = "GOAL_DISCHARGE"
+definition = "Discharge the current proof goal."
+
+[[approved]]
+lemma = "follow"
+pos = "VERB_INTRANSITIVE"
+forms = ["follow", "follows", "followed"]
+ir_role = "CANONICAL_DEDUCTION"
+definition = "State that a goal is discharged by a rule."
+
+[[approved]]
+lemma = "hold"
+pos = "VERB_INTRANSITIVE"
+forms = ["hold", "holds", "held"]
+ir_role = "PROPOSITION_TRUTH"
+definition = "State that an invariant or condition is true in a state."
+
+[[approved]]
+lemma = "contain"
+pos = "VERB_TRANSITIVE"
+forms = ["contain", "contains"]
+ir_role = "CONTAINMENT_PREDICATE"
+definition = "Hold a member element or token."
+
+[[approved]]
+lemma = "bind"
+pos = "VERB_TRANSITIVE"
+forms = ["bind", "binds", "bound"]
+ir_role = "SYMBOL_BINDING"
+definition = "Associate a name or form with a single target."
+
+[[approved]]
+lemma = "overlap"
+pos = "VERB_INTRANSITIVE"
+forms = ["overlap", "overlaps"]
+ir_role = "INTERSECTION_PREDICATE"
+definition = "Share a common member between two sets."
+
+[[approved]]
+lemma = "exceed"
+pos = "VERB_TRANSITIVE"
+forms = ["exceed", "exceeds"]
+ir_role = "NUMERIC_BOUND_CHECK"
+definition = "Be strictly greater than a numeric limit."
+
+# ============================================================================
+# 3. AGENT, PROTOCOL & STATE-MACHINE VERBS
+# ============================================================================
+
+[[approved]]
+lemma = "call"
+pos = "VERB_TRANSITIVE"
+forms = ["call", "calls", "called"]
+ir_role = "TOOL_INVOCATION"
+definition = "Invoke a named function or tool."
+
+[[approved]]
+lemma = "return"
+pos = "VERB_TRANSITIVE"
+forms = ["return", "returns", "returned"]
+ir_role = "RESULT_EMISSION"
+definition = "Emit a typed output or error from a function or step."
+
+[[approved]]
+lemma = "read"
+pos = "VERB_TRANSITIVE"
+forms = ["read", "reads"]
+ir_role = "STORE_LOAD"
+definition = "Load a value from a state or store without mutation."
+
+[[approved]]
+lemma = "write"
+pos = "VERB_TRANSITIVE"
+forms = ["write", "writes", "wrote"]
+ir_role = "STORE_MUTATION"
+definition = "Record a value into a state or store."
+
+[[approved]]
+lemma = "send"
+pos = "VERB_TRANSITIVE"
+forms = ["send", "sends", "sent"]
+ir_role = "MESSAGE_OUTPUT"
+definition = "Transmit a typed message over a channel or protocol."
+
+[[approved]]
+lemma = "receive"
+pos = "VERB_TRANSITIVE"
+forms = ["receive", "receives", "received"]
+ir_role = "MESSAGE_INPUT"
+definition = "Accept an incoming message from a channel or actor."
+
+[[approved]]
+lemma = "parse"
+pos = "VERB_TRANSITIVE"
+forms = ["parse", "parses", "parsed"]
+ir_role = "DESERIALIZATION"
+definition = "Convert raw tokens or bytes into a typed syntax tree."
+
+[[approved]]
+lemma = "format"
+pos = "VERB_TRANSITIVE"
+forms = ["format", "formats", "formatted"]
+ir_role = "SERIALIZATION"
+definition = "Convert a typed structure into canonical text or bytes."
+
+[[approved]]
+lemma = "accept"
+pos = "VERB_TRANSITIVE"
+forms = ["accept", "accepts", "accepted"]
+ir_role = "GATE_PASS"
+definition = "Admit a valid request or input that satisfies all preconditions."
+
+[[approved]]
+lemma = "reject"
+pos = "VERB_TRANSITIVE"
+forms = ["reject", "rejects", "rejected"]
+ir_role = "GATE_FAIL"
+definition = "Refuse an invalid request or input that violates a precondition."
+
+[[approved]]
+lemma = "transition"
+pos = "VERB_INTRANSITIVE"
+forms = ["transition", "transitions", "transitioned"]
+ir_role = "STATE_STEP"
+definition = "Move deterministically from a source state to a target state."
+
+[[approved]]
+lemma = "use"
+pos = "VERB_TRANSITIVE"
+forms = ["use", "uses", "used"]
+ir_role = "RESOURCE_APPLICATION"
+definition = "Apply a tool, glossary, or parameter."
+
+[[approved]]
+lemma = "equal"
+pos = "VERB_TRANSITIVE"
+forms = ["equal", "equals"]
+ir_role = "EQUALITY_RELATION"
+definition = "Have the same value or canonical form as another expression."
+
+# ============================================================================
+# 4. CORE COMPUTATIONAL & LOGICAL NOUNS (STRICTLY DISJOINT FROM VERBS)
+# ============================================================================
+
+[[approved]]
+lemma = "state"
+pos = "NOUN"
+forms = ["state", "states"]
+ir_role = "STATE_TYPE"
+definition = "A typed configuration of a system at a point in time."
+
+[[approved]]
+lemma = "input"
+pos = "NOUN"
+forms = ["input", "inputs"]
+ir_role = "INPUT_BINDING"
+definition = "Data supplied to a function, tool, or transition."
+
+[[approved]]
+lemma = "output"
+pos = "NOUN"
+forms = ["output", "outputs"]
+ir_role = "OUTPUT_BINDING"
+definition = "Data returned by a function, tool, or transition."
+
+[[approved]]
+lemma = "message"
+pos = "NOUN"
+forms = ["message", "messages"]
+ir_role = "PROTOCOL_ENVELOPE"
+definition = "A structured packet sent between actors."
+
+[[approved]]
+lemma = "payload"
+pos = "NOUN"
+forms = ["payload", "payloads"]
+ir_role = "MESSAGE_BODY"
+definition = "The typed data carried inside a message."
+
+[[approved]]
+lemma = "error"
+pos = "NOUN"
+forms = ["error", "errors"]
+ir_role = "FAILURE_VALUE"
+definition = "A typed diagnostic value returned when a check or precondition fails."
+
+[[approved]]
+lemma = "value"
+pos = "NOUN"
+forms = ["value", "values"]
+ir_role = "TERM_INSTANCE"
+definition = "An inhabitant of a data type."
+
+[[approved]]
+lemma = "type"
+pos = "NOUN"
+forms = ["type", "types"]
+ir_role = "TYPE_SORT"
+definition = "A formal classification of values."
+
+[[approved]]
+lemma = "store"
+pos = "NOUN"
+forms = ["store", "stores"]
+ir_role = "STATE_CONTAINER"
+definition = "A persistent or in-memory state container."
+
+[[approved]]
+lemma = "agent"
+pos = "NOUN"
+forms = ["agent", "agents"]
+ir_role = "ACTOR_ENTITY"
+definition = "An autonomous caller or responder in a protocol."
+
+[[approved]]
+lemma = "actor"
+pos = "NOUN"
+forms = ["actor", "actors"]
+ir_role = "ROLE_ENTITY"
+definition = "An explicit named subject executing an action."
+
+[[approved]]
+lemma = "client"
+pos = "NOUN"
+forms = ["client", "clients"]
+ir_role = "CALLER_ACTOR"
+definition = "An actor that sends requests to a server."
+
+[[approved]]
+lemma = "server"
+pos = "NOUN"
+forms = ["server", "servers"]
+ir_role = "RESPONDER_ACTOR"
+definition = "An actor that receives requests and executes state transitions."
+
+[[approved]]
+lemma = "kernel"
+pos = "NOUN"
+forms = ["kernel", "kernels"]
+ir_role = "TRUSTED_CHECKER"
+definition = "The minimal trusted proof checker."
+
+[[approved]]
+lemma = "tool"
+pos = "NOUN"
+forms = ["tool", "tools"]
+ir_role = "CAPABILITY_UNIT"
+definition = "A typed callable interface exposed to an agent."
+
+[[approved]]
+lemma = "task"
+pos = "NOUN"
+forms = ["task", "tasks"]
+ir_role = "WORK_UNIT"
+definition = "A tracked state-machine instance with a lifecycle."
+
+[[approved]]
+lemma = "step"
+pos = "NOUN"
+forms = ["step", "steps"]
+ir_role = "ATOMIC_TRANSITION"
+definition = "A single atomic operation or transition."
+
+[[approved]]
+lemma = "request"
+pos = "NOUN"
+forms = ["request", "requests"]
+ir_role = "CALL_MESSAGE"
+definition = "An input message asking a server to execute a step."
+
+[[approved]]
+lemma = "response"
+pos = "NOUN"
+forms = ["response", "responses"]
+ir_role = "RETURN_MESSAGE"
+definition = "An output message returned by a server after a request."
+
+[[approved]]
+lemma = "goal"
+pos = "NOUN"
+forms = ["goal", "goals"]
+ir_role = "PROOF_TARGET"
+definition = "The proposition currently being proved."
+
+[[approved]]
+lemma = "proof"
+pos = "NOUN"
+forms = ["proof", "proofs"]
+ir_role = "PROOF_TERM"
+definition = "A formal derivation checked by the verification kernel."
+
+[[approved]]
+lemma = "theorem"
+pos = "NOUN"
+forms = ["theorem", "theorems"]
+ir_role = "PROVED_CLAIM"
+definition = "A named proposition backed by a complete proof."
+
+[[approved]]
+lemma = "lemma"
+pos = "NOUN"
+forms = ["lemma", "lemmas"]
+ir_role = "HELPER_CLAIM"
+definition = "An auxiliary theorem used to prove a larger theorem."
+
+[[approved]]
+lemma = "definition"
+pos = "NOUN"
+forms = ["definition", "definitions"]
+ir_role = "NAMED_SPEC"
+definition = "A formal binding of a name to a meaning."
+
+[[approved]]
+lemma = "invariant"
+pos = "NOUN"
+forms = ["invariant", "invariants"]
+ir_role = "PRESERVED_PROPERTY"
+definition = "A property that holds before and after every valid transition."
+
+[[approved]]
+lemma = "condition"
+pos = "NOUN"
+forms = ["condition", "conditions"]
+ir_role = "BOOLEAN_PREDICATE"
+definition = "A logical proposition that evaluates to true or false."
+
+[[approved]]
+lemma = "case"
+pos = "NOUN"
+forms = ["case", "cases"]
+ir_role = "CONSTRUCTOR_BRANCH"
+definition = "A single constructor branch of an inductive type."
+
+[[approved]]
+lemma = "reflexivity"
+pos = "NOUN"
+forms = ["reflexivity"]
+ir_role = "REFL_TACTIC"
+definition = "The proof rule that every value equals itself."
+
+[[approved]]
+lemma = "number"
+pos = "NOUN"
+forms = ["number", "numbers"]
+ir_role = "NUMERIC_TYPE"
+definition = "A mathematical numeric value."
+
+[[approved]]
+lemma = "word"
+pos = "NOUN"
+forms = ["word", "words"]
+ir_role = "LEXICAL_TOKEN"
+definition = "A surface token in a sentence or glossary."
+
+[[approved]]
+lemma = "form"
+pos = "NOUN"
+forms = ["form", "forms"]
+ir_role = "INFLECTED_TOKEN"
+definition = "An exact inflected spelling of a lemma."
+
+[[approved]]
+lemma = "entry"
+pos = "NOUN"
+forms = ["entry", "entries"]
+ir_role = "REGISTRY_RECORD"
+definition = "A single record in a lexicon or glossary."
+
+[[approved]]
+lemma = "lexicon"
+pos = "NOUN"
+forms = ["lexicon", "lexicons"]
+ir_role = "CLOSED_DICTIONARY"
+definition = "A closed vocabulary registry."
+
+[[approved]]
+lemma = "glossary"
+pos = "NOUN"
+forms = ["glossary", "glossaries"]
+ir_role = "DOMAIN_PACKAGE"
+definition = "A versioned domain extension to the core lexicon."
+
+[[approved]]
+lemma = "rule"
+pos = "NOUN"
+forms = ["rule", "rules"]
+ir_role = "LINT_CONSTRAINT"
+definition = "A deterministic structural or lexical constraint."
+
+[[approved]]
+lemma = "sentence"
+pos = "NOUN"
+forms = ["sentence", "sentences"]
+ir_role = "PROSE_UNIT"
+definition = "A single atomic statement or instruction."
+
+[[approved]]
+lemma = "noun"
+pos = "NOUN"
+forms = ["noun", "nouns"]
+ir_role = "POS_NOUN"
+definition = "A noun part-of-speech class."
+
+[[approved]]
+lemma = "verb"
+pos = "NOUN"
+forms = ["verb", "verbs"]
+ir_role = "POS_VERB"
+definition = "A verb part-of-speech class."
+
+[[approved]]
+lemma = "token"
+pos = "NOUN"
+forms = ["token", "tokens"]
+ir_role = "PARSED_SYMBOL"
+definition = "A single lexical unit produced by tokenization."
+
+[[approved]]
+lemma = "module"
+pos = "NOUN"
+forms = ["module", "modules"]
+ir_role = "COMPILATION_UNIT"
+definition = "A self-contained LexLean compilation unit."
+
+[[approved]]
+lemma = "limit"
+pos = "NOUN"
+forms = ["limit", "limits"]
+ir_role = "NUMERIC_CEILING"
+definition = "A maximum allowed count."
+
+[[approved]]
+lemma = "voice"
+pos = "NOUN"
+forms = ["voice"]
+ir_role = "GRAMMATICAL_VOICE"
+definition = "Grammatical voice of a clause."
+
+[[approved]]
+lemma = "tense"
+pos = "NOUN"
+forms = ["tense"]
+ir_role = "GRAMMATICAL_TENSE"
+definition = "Grammatical tense of a verb."
+
+# ============================================================================
+# 5. CORE ADJECTIVES
+# ============================================================================
+
+[[approved]]
+lemma = "valid"
+pos = "ADJECTIVE"
+forms = ["valid"]
+ir_role = "WELL_FORMED_PREDICATE"
+definition = "Satisfying all schema and precondition rules."
+
+[[approved]]
+lemma = "invalid"
+pos = "ADJECTIVE"
+forms = ["invalid"]
+ir_role = "MALFORMED_PREDICATE"
+definition = "Violating one or more schema or precondition rules."
+
+[[approved]]
+lemma = "active"
+pos = "ADJECTIVE"
+forms = ["active"]
+ir_role = "RUNNING_PREDICATE"
+definition = "Currently open for execution or transitions, or active grammatical voice."
+
+[[approved]]
+lemma = "true"
+pos = "ADJECTIVE"
+forms = ["true"]
+ir_role = "BOOL_TRUE"
+definition = "Boolean truth value."
+
+[[approved]]
+lemma = "false"
+pos = "ADJECTIVE"
+forms = ["false"]
+ir_role = "BOOL_FALSE"
+definition = "Boolean falsehood value."
+
+[[approved]]
+lemma = "natural"
+pos = "ADJECTIVE"
+forms = ["natural"]
+ir_role = "NAT_MODIFIER"
+definition = "Non-negative integer qualifier."
+
+[[approved]]
+lemma = "disjoint"
+pos = "ADJECTIVE"
+forms = ["disjoint"]
+ir_role = "DISJOINT_PREDICATE"
+definition = "Having no shared members."
+
+[[approved]]
+lemma = "unique"
+pos = "ADJECTIVE"
+forms = ["unique"]
+ir_role = "UNIQUE_PREDICATE"
+definition = "Appearing at most once."
+
+[[approved]]
+lemma = "approved"
+pos = "ADJECTIVE"
+forms = ["approved"]
+ir_role = "APPROVED_STATUS"
+definition = "Permitted in the active lexicon."
+
+[[approved]]
+lemma = "unapproved"
+pos = "ADJECTIVE"
+forms = ["unapproved"]
+ir_role = "UNAPPROVED_STATUS"
+definition = "Banned in the active lexicon with a redirect target."
+
+[[approved]]
+lemma = "simple"
+pos = "ADJECTIVE"
+forms = ["simple"]
+ir_role = "SIMPLE_TENSE"
+definition = "Uninflected present tense."
+
+[[approved]]
+lemma = "present"
+pos = "ADJECTIVE"
+forms = ["present"]
+ir_role = "PRESENT_TENSE"
+definition = "Current time grammatical tense."
+
+[[approved]]
+lemma = "one"
+pos = "ADJECTIVE"
+forms = ["one"]
+ir_role = "CARDINAL_ONE"
+definition = "Exact count of 1."
+
+[[approved]]
+lemma = "twenty"
+pos = "ADJECTIVE"
+forms = ["twenty", "twenty-five"]
+ir_role = "CARDINAL_LIMIT"
+definition = "Sentence word limit constant."
+
+[[approved]]
+lemma = "atomic"
+pos = "ADJECTIVE"
+forms = ["atomic"]
+ir_role = "SINGLE_CLAIM"
+definition = "Containing a single instruction or claim."
+
+# ============================================================================
+# 6. UNAPPROVED WORDS -> DETERMINISTIC REDIRECTS
+# ============================================================================
+
+[[unapproved]]
+word = "ensure"
+forms = ["ensure", "ensures", "ensured", "ensuring"]
+reason = "Ambiguous between precondition, runtime check, and formal proof."
+replacements = [
+  { word = "require", when = "declaring a precondition" },
+  { word = "check", when = "evaluating a decidable boolean condition" },
+  { word = "verify", when = "proving a theorem in the kernel" }
+]
+
+[[unapproved]]
+word = "validate"
+forms = ["validate", "validates", "validated", "validating", "validation"]
+reason = "Ambiguous overlap with 'check' and 'verify'."
+replacements = [
+  { word = "check", when = "testing input data or conditions" },
+  { word = "verify", when = "checking a formal proof" }
+]
+
+[[unapproved]]
+word = "utilize"
+forms = ["utilize", "utilizes", "utilized", "utilizing", "utilization"]
+reason = "Inflated synonym for 'use'."
+replacements = [
+  { word = "use", when = "applying a resource, tool, or parameter" }
+]
+
+[[unapproved]]
+word = "leverage"
+forms = ["leverage", "leverages", "leveraged", "leveraging"]
+reason = "Marketing jargon."
+replacements = [
+  { word = "use", when = "applying a resource or tool" }
+]
+
+[[unapproved]]
+word = "handle"
+forms = ["handle", "handles", "handled", "handling"]
+reason = "Vague catch-all verb that hides the exact state transition or gate decision."
+replacements = [
+  { word = "accept", when = "admitting a valid request" },
+  { word = "reject", when = "refusing an invalid request" },
+  { word = "receive", when = "taking an incoming message" },
+  { word = "parse", when = "decoding an input payload" }
+]
+
+[[unapproved]]
+word = "process"
+forms = ["process", "processes", "processed", "processing"]
+reason = "Ambiguous noun/verb overlap and vague operational meaning."
+replacements = [
+  { word = "task", when = "referring to a stateful unit of work (noun)" },
+  { word = "step", when = "referring to an operation (noun)" },
+  { word = "parse", when = "decoding input data (verb)" },
+  { word = "call", when = "invoking a tool (verb)" }
+]
+
+[[unapproved]]
+word = "update"
+forms = ["update", "updates", "updated", "updating"]
+reason = "Ambiguous between state-machine step and storage write."
+replacements = [
+  { word = "transition", when = "moving a task or machine to a new state" },
+  { word = "write", when = "recording a new value into a store" }
+]
+
+[[unapproved]]
+word = "persist"
+forms = ["persist", "persists", "persisted", "persisting"]
+reason = "Unnecessary synonym for 'write'."
+replacements = [
+  { word = "write", when = "recording a value to a store" }
+]
+
+[[unapproved]]
+word = "fetch"
+forms = ["fetch", "fetches", "fetched", "fetching", "retrieve", "retrieves", "retrieved"]
+reason = "Unnecessary synonym for 'read'."
+replacements = [
+  { word = "read", when = "loading a value from a store" }
+]
+
+[[unapproved]]
+word = "invoke"
+forms = ["invoke", "invokes", "invoked", "invoking", "execute", "executes", "executed", "executing", "trigger", "triggers", "triggered"]
+reason = "Synonym rotation for 'call'."
+replacements = [
+  { word = "call", when = "running a tool or function" }
+]
+
+[[unapproved]]
+word = "attempt"
+forms = ["attempt", "attempts", "attempted", "attempting", "try", "tries", "tried", "trying"]
+reason = "Hedge verb that obscures deterministic precondition and branch logic."
+replacements = [
+  { word = "call", when = "invoking an operation directly" },
+  { word = "check", when = "testing if a condition holds" }
+]
+
+[[unapproved]]
+word = "terminate"
+forms = ["terminate", "terminates", "terminated", "terminating"]
+reason = "Vague lifecycle verb; state the explicit target status instead."
+replacements = [
+  { word = "transition", when = "moving to a terminal status" },
+  { word = "close", when = "discharging a goal" }
+]
+
+[[unapproved]]
+word = "should"
+forms = ["should", "ought", "might", "may", "could"]
+reason = "Weak modal verb; specifications require deterministic conditions and actions."
+replacements = [
+  { word = "require", when = "stating a mandatory precondition" },
+  { word = "guarantee", when = "stating an invariant" }
+]
+
+[[unapproved]]
+word = "must"
+forms = ["must", "shall"]
+reason = "Modal verb; use explicit active contract verbs ('require' or 'guarantee') or direct present tense."
+replacements = [
+  { word = "require", when = "declaring a precondition" },
+  { word = "guarantee", when = "declaring a postcondition" }
+]
+
+[[unapproved]]
+word = "seamless"
+forms = ["seamless", "seamlessly", "robust", "powerful", "lightweight", "modern", "flexible", "intuitive"]
+reason = "Marketing filler with zero formal semantics."
+replacements = [
+  { word = "valid", when = "describing well-formed data (otherwise omit completely)" }
+]
+
+# ============================================================================
+# 7. BANNED MULTI-WORD PHRASES
+# ============================================================================
+
+[[banned_phrases]]
+phrase = "spin up"
+replacement = "call"
+
+[[banned_phrases]]
+phrase = "dive into"
+replacement = "check"
+
+[[banned_phrases]]
+phrase = "make sure"
+replacement = "require or check"
+
+[[banned_phrases]]
+phrase = "in order to"
+replacement = "to"
+
+[[banned_phrases]]
+phrase = "is able to"
+replacement = "direct active verb"
+
+[[banned_phrases]]
+phrase = "due to the fact that"
+replacement = "if or when"
+
+[[banned_phrases]]
+phrase = "result in"
+replacement = "return or transition to"
+
+[[banned_phrases]]
+phrase = "results in"
+replacement = "returns or transitions to"

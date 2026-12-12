@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{lexlean}
+\useglossary{uor.ste1.core@1.0.0}
+\noaxioms
+
+\begin{document}
+\begin{lexlean}
+
+\begin{definition}[form\_uniqueness]
+For every lexicon $L$, every form $f$, every entry $a$, and every entry $b$:
+If $L$ binds $f$ to $a$ and $L$ binds $f$ to $b$, then $a$ equals $b$.
+\end{definition}
+
+\begin{definition}[pos\_disjointness]
+For every lexicon $L$ and every form $f$:
+If $L$ binds $f$ to a noun entry, then $L$ binds $f$ to no verb entry.
+\end{definition}
+
+\begin{theorem}[status\_disjointness]
+For every lexicon $L$:
+The approved forms of $L$ and the unapproved forms of $L$ are disjoint.
+\end{theorem}
+\begin{proof}
+Check each entry $e$ in $L$.
+Close the goal by reflexivity.
+\end{proof}
+
+\end{lexlean}
+\end{document}
